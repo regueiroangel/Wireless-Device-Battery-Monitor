@@ -730,9 +730,9 @@ fn next_place(me: (i32, i32), others: &[(i32, i32)], icons: &[(i32, i32)], end: 
     // The ends of the taskbar keep a small gap: a widget does not touch them.
     let mut stops = vec![gap, end - w - gap];
     for b in icons {
-        stops.extend([b.0 - w, b.1]);
+        stops.extend([b.0 - w, b.0 + b.1]);
     }
-    let taken = |l: i32| others.iter().map(|o| (o.0, o.0 + o.1)).chain(icons.iter().copied()).any(|(from, to)| l < to && l + w > from);
+    let taken = |l: i32| others.iter().map(|o| (o.0, o.0 + o.1)).chain(icons.iter().map(|o| (o.0, o.0 + o.1))).any(|(from, to)| l < to && l + w > from);
     stops.retain(|&l| l >= gap && l <= end - w - gap && ahead(l) > snap && !taken(l));
     let stop = stops.into_iter().min_by_key(|&l| ahead(l));
     let next = others.iter().filter(|o| (o.0 < x) == (step < 0)).min_by_key(|o| (o.0 - x).abs()).map(|&o| step_past(me, o, step, snap));

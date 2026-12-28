@@ -1184,7 +1184,6 @@ fn poll_with(colls: Vec<HidColl>) -> Vec<DeviceStatus> {
     drivers::xbox_headset::poll(&mut ctx);
     drivers::xinput::poll(&mut ctx);
     drivers::autodetect::poll(&mut ctx);
-    drivers::openmouse::poll(&mut ctx);
     ctx.out
 }
 

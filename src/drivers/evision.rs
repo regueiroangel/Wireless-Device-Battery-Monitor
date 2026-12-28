@@ -317,7 +317,7 @@ fn parse_iqunix(r: &[u8]) -> Option<Option<i32>> {
     if r.len() < 10 || r[0] != REPORT || r[1] != 0 || r[2] != 0 || r[3] != CMD_BATTERY || r[4] != 0 || r[5] != 0 || r[6] != 0 || r[7] != 0x01 {
         return None;
     }
-    Some((r[8] <= 100 && r[9] != 0).then_some(r[8] as i32))
+    Some((r[8] <= 100).then_some(r[8] as i32))
 }
 
 fn iqunix_status(level: Option<i32>) -> DeviceStatus {
